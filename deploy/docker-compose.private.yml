@@ -26,7 +26,7 @@ services:
     logging: *logging
     restart: unless-stopped
   backend:
-    image: ${DOCKER_IMAGE_REPO:-docker.io/nevaberry/agopen-ntripcaster}:backend-${APP_TAG:?Set APP_TAG}
+    image: ${DOCKER_IMAGE_REPO:-docker.io/ajalomaki/agopen-ntripcaster}:backend-${APP_TAG:?Set APP_TAG}
     container_name: ntripcaster-backend
     depends_on:
       postgres:
@@ -60,7 +60,7 @@ services:
     logging: *logging
     restart: unless-stopped
   nginx:
-    image: ${DOCKER_IMAGE_REPO:-docker.io/nevaberry/agopen-ntripcaster}:web-${APP_TAG:?Set APP_TAG}
+    image: ${DOCKER_IMAGE_REPO:-docker.io/ajalomaki/agopen-ntripcaster}:web-${APP_TAG:?Set APP_TAG}
     container_name: ntripcaster-nginx
     depends_on:
       backend:

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMAGE_REPO="${DOCKER_IMAGE_REPO:-docker.io/nevaberry/agopen-ntripcaster}"
+IMAGE_REPO="${DOCKER_IMAGE_REPO:-docker.io/ajalomaki/agopen-ntripcaster}"
 APP_TAG_VALUE="${1:-${APP_TAG:-prod}}"
 DOCKERHUB_USERNAME="${DOCKERHUB_USERNAME:-nevaberry}"
 TOKEN_FILE="${DOCKER_TOKEN_FILE:-/root/docker.env}"

@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 ENGINE="${CONTAINER_ENGINE:-}"
-IMAGE_REPO="${DOCKER_IMAGE_REPO:-docker.io/nevaberry/agopen-ntripcaster}"
+IMAGE_REPO="${DOCKER_IMAGE_REPO:-docker.io/ajalomaki/agopen-ntripcaster}"
 TAG="${APP_TAG:-}"
 PUSH=false
 TAG_PROD=false
@@ -18,7 +18,7 @@ Options:
   --push              Push images to Docker Hub after building
   --prod              Also tag images as backend-prod and web-prod
   --tag TAG           Use TAG instead of the current git short SHA
-  --repo REPO         Use image repository instead of docker.io/nevaberry/agopen-ntripcaster
+  --repo REPO         Use image repository instead of docker.io/ajalomaki/agopen-ntripcaster
   --engine ENGINE     Use podman or docker
 
 Examples:
