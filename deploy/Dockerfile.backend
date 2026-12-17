@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && mkdir -p /app/logs /app/data-protection-keys /backups \
     && chown -R "$APP_UID:$APP_UID" /app/logs /app/data-protection-keys /backups
 COPY --from=build /app/publish .
+# The publish step can preserve a private checkout mode on these files.
+RUN chgrp "$APP_UID" /app/appsettings*.json && chmod 0640 /app/appsettings*.json
 ENV ASPNETCORE_URLS=http://+:5000 ASPNETCORE_ENVIRONMENT=Production
 USER $APP_UID
 EXPOSE 5000 2101
